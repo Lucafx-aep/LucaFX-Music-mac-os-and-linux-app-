@@ -1,0 +1,99 @@
+{
+  "name": "lucafx-music",
+  "productName": "LuciaFX Music",
+  "version": "1.0.0",
+  "description": "LuciaFX Music desktop app",
+  "main": "src/main.js",
+  "author": {
+    "name": "LuciaFX",
+    "email": "hello@lucafx.app"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "node tools/prepare-win-codesign.mjs && electron-builder --win --x64 --dir && node tools/rcedit-app.mjs && electron-builder --win nsis --x64 --prepackaged dist/win-unpacked",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "build": "electron-builder --win --mac --linux"
+  },
+  "devDependencies": {
+    "app-builder-bin": "4.2.0",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.lucafx.music",
+    "productName": "LuciaFX Music",
+    "copyright": "Copyright © 2026 LuciaFX",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "electronDownload": {
+      "mirror": "https://cdn.npmmirror.com/binaries/electron/"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LuciaFX Music",
+      "artifactName": "LuciaFX-Music-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "LuciaFX-Music-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "LuciaFX Music"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "maintainer": "LuciaFX <hello@lucafx.app>",
+      "synopsis": "LuciaFX Music player",
+      "artifactName": "LuciaFX-Music-${version}-${arch}.${ext}"
+    }
+  }
+}
