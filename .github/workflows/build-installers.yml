@@ -11,12 +11,14 @@ on:
 jobs:
   build:
     strategy:
+      # One failing system must not stop the others.
       fail-fast: false
       matrix:
         include:
           - os: windows-latest
             target: win
-          - os: macos-latest
+          # Intel Mac runner: the arm64 (macos-latest) queue is very long.
+          - os: macos-15-intel
             target: mac
           - os: ubuntu-latest
             target: linux
